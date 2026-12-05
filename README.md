@@ -63,10 +63,7 @@ Packaging and publishing:
 ```sh
 # Copy manifest.json + build/js/index.js into a ZIP named <id>@<version>.zip
 # under docs/pool/, then regenerate the index:
-bunx valenced-plugin generate-index \
-  --dist docs/pool \
-  --base-url https://maltsoup.github.io/valenced-fake-typing/pool \
-  --out docs/index.json
+bun run generate-index
 ```
 
 The static repository is published from the `docs/` folder with GitHub Pages.
