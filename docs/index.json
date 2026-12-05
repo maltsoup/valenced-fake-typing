@@ -5,17 +5,30 @@
   "plugins": {
     "dev.maltsoup.fake-typing": {
       "name": "Fake Typing",
-      "description": "Adds a chat bar button that sends a typing indicator without typing anything.",
+      "description": "Adds a chat bar button that toggles a repeating typing indicator without typing anything.",
       "author": "maltsoup",
       "icon": "KeyboardIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.1.0"
       },
       "versions": {
         "1.0.0": {
           "url": "https://maltsoup.github.io/valenced-fake-typing/pool/dev.maltsoup.fake-typing@1.0.0.zip",
           "sha256": "772e782a671c2629a15d113b2392f74a6cbce0a763bcb5e94dd472eb212a374a",
           "size": 1911,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.1.0": {
+          "url": "https://maltsoup.github.io/valenced-fake-typing/pool/dev.maltsoup.fake-typing@1.1.0.zip",
+          "sha256": "c9a4622c54ca4d5bd3375627d6f877be0310b58608e9375306447b6d460cc94f",
+          "size": 3157,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"

@@ -1,8 +1,8 @@
 # Fake Typing
 
 A Valenced plugin for Discord mobile that adds a keyboard button to the chat bar.
-Tapping it sends a real typing indicator request for the current channel without
-putting any text in the message box.
+Tapping it starts a repeating typing indicator for the current channel without
+putting any text in the message box. Tap it again to stop.
 
 ## Install from the repository (recommended)
 
@@ -23,7 +23,7 @@ Valenced will check this repository for future updates.
 Download:
 
 ```
-https://maltsoup.github.io/valenced-fake-typing/pool/dev.maltsoup.fake-typing@1.0.0.zip
+https://maltsoup.github.io/valenced-fake-typing/pool/dev.maltsoup.fake-typing@1.1.0.zip
 ```
 
 Then open **Settings > Valenced > Plugins**, tap the gear, open **Advanced**,
@@ -35,23 +35,38 @@ receive repository updates.
 Open a channel and tap the keyboard icon in the chat bar, next to the emoji
 button.
 
-The typing indicator expires after about 10 seconds. Tap the button again to
-send another one. A 3-second guard prevents accidental double taps.
+- The first tap starts the loop and sends a typing request right away.
+- While the loop is active, the button shows a small green dot.
+- Tap the button again to stop the loop and clear the indicator.
+- The loop also stops if you switch channels.
+- Disabling or stopping the plugin cancels the loop.
+
+## Settings
+
+Open **Settings > Valenced > Plugins > Fake Typing** to configure:
+
+- **Repeat every** — how often to send a typing request, from 5 to 20 seconds
+  (default 8). Discord typing indicators expire after about 10 seconds, so
+  longer intervals can leave short gaps.
+- **Status notifications** — show a toast when the loop starts or stops.
+  Errors are always shown.
 
 ## How it works
 
 - Patches Discord's `ChatInputRightActions` component to insert a
   `ChatInputActionButton`.
 - On press, gets the active channel from `SelectedChannelStore`.
-- Calls Discord's own `startTyping(channelId)` action, which performs the same
-  request the client sends when you begin typing.
-- Shows a toast for success, cooldown, or failure.
+- Starts a timer that calls Discord's own `startTyping(channelId)` action at
+  the configured interval.
+- Calls `stopTyping(channelId)` when the loop is stopped.
+- Stops automatically if the selected channel changes or a request fails.
 
 No message content is created or sent.
 
 ## Development
 
-The plugin source is in `plugins/fake-typing/js/index.tsx`.
+The plugin source is in `plugins/fake-typing/js/index.tsx` and its settings page
+is in `plugins/fake-typing/js/settings.tsx`.
 
 ```sh
 bun install
